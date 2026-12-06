@@ -1,135 +1,101 @@
 # StudentPDF
 
-StudentPDF est une application web qui rassemble des outils pour convertir, organiser et modifier des fichiers PDF. Les traitements sont exécutés dans le navigateur, sans compte utilisateur ni serveur applicatif propre au projet.
+**StudentPDF** is a privacy-first Progressive Web App (PWA) for converting, organizing, editing, signing, protecting, and running OCR on PDF documents — **100% locally in the browser** with no account required and no file uploads to a backend server.
 
-L’interface est disponible en français et en anglais. L’application est conçue pour ordinateur, tablette et mobile, et peut être installée comme PWA sur les navigateurs compatibles.
+## Features
 
-## Fonctionnalités
+### Create PDFs
+- Convert Word (`.docx`), Excel (`.xlsx`, `.csv`), PowerPoint (`.pptx`), images, HTML, and plain text into PDFs.
+- Scan physical pages directly with your device's camera (`CameraScanner`) and compile them into a PDF.
 
-### Créer un PDF
+### Export from PDFs
+- Extract text to Word (`.docx`) or Markdown (`.md`).
+- Export page-structured text to Excel (`.xlsx`).
+- Export pages as PNG or JPEG images bundled in a ZIP archive.
+- Convert PDFs to PowerPoint (`.pptx`) with one rendered slide per page.
 
-- Convertir des documents Word (`.docx`), des feuilles Excel (`.xlsx`, `.csv`), des présentations PowerPoint (`.pptx`), des images et du HTML ou texte en PDF.
-- Scanner des pages avec la caméra de l’appareil et les assembler en PDF.
+### Organize & Edit Pages
+- Merge multiple PDFs into a single document.
+- Extract page ranges or split every page into a ZIP archive.
+- Reorder, rotate, or delete pages visually with `PageGridEditor`.
+- Add customizable page numbering.
 
-### Exporter depuis un PDF
+### Sign, Protect & Optimize
+- Draw and place handwritten signatures (`SignaturePad`) and text watermarks.
+- Password-protect PDFs or unlock password-protected files.
+- Compress PDFs by rasterizing pages to JPEG.
+- Attempt recovery/reconstruction of damaged PDFs.
+- Run multi-language OCR on images and PDF pages powered by Tesseract.js.
 
-- Extraire le texte vers Word (`.docx`) ou Markdown (`.md`).
-- Exporter le contenu textuel organisé par page vers Excel (`.xlsx`).
-- Exporter les pages sous forme d’images PNG ou JPEG dans une archive ZIP.
-- Créer un PowerPoint (`.pptx`) avec une diapositive image par page du PDF.
+### User Experience
+- Dark and light themes, `Cmd+K` / `Ctrl+K` quick tool search, multilingual UI (French, English, Arabic RTL support), responsive mobile dock, and installable PWA via service worker (`public/sw.js`).
 
-### Organiser et modifier les pages
+## Tech Stack
 
-- Fusionner plusieurs PDF.
-- Extraire une plage de pages ou séparer toutes les pages dans une archive ZIP.
-- Réordonner, faire pivoter ou supprimer des pages.
-- Ajouter une numérotation personnalisable.
+- **Framework**: React 19 + Vite 5
+- **PDF Processing**: `pdf-lib`, `pdfjs-dist`, `@pdfsmaller/pdf-encrypt`
+- **OCR**: `tesseract.js`
+- **Document Conversions**: `docx`, `mammoth`, `xlsx` (SheetJS)
+- **Archives & Downloads**: `jszip`, `file-saver`
+- **UI & Icons**: `lucide-react`, `canvas-confetti`
 
-### Signer, protéger et optimiser
+## Project Structure
 
-- Ajouter une signature dessinée et un filigrane textuel.
-- Protéger un PDF par mot de passe ou déverrouiller un fichier avec son mot de passe.
-- Réduire la taille d’un PDF par conversion des pages en images JPEG.
-- Tenter de reconstruire un PDF endommagé.
-- Effectuer l’OCR d’images et de toutes les pages d’un PDF, avec choix de la langue.
+```text
+student_pdf/
+├── index.html
+├── public/
+│   ├── manifest.json            # PWA manifest
+│   └── sw.js                    # Service worker for caching
+└── src/
+    ├── App.jsx                  # Root layout, theme, i18n & keyboard shortcuts
+    ├── components/
+    │   ├── ToolGrid.jsx         # Tool catalog & category filters
+    │   ├── ToolModal.jsx        # File input & tool execution flow
+    │   ├── FileDropzone.jsx     # Drag-and-drop file picker
+    │   ├── PageGridEditor.jsx   # Visual page reordering & rotation
+    │   ├── ResultPreviewer.jsx  # Output preview & download
+    │   ├── CameraScanner.jsx    # Device camera document scanner
+    │   ├── SignaturePad.jsx     # Handwritten signature canvas
+    │   └── PwaInstallPrompt.jsx # Native PWA install banner
+    └── utils/
+        ├── convertToPdf.js      # Office / image / text → PDF
+        ├── convertFromPdf.js    # PDF → DOCX / MD / XLSX / PPTX / Images
+        ├── pdfOperations.js     # Merge, split, compress, encrypt, OCR, repair
+        ├── pdfHelper.js         # Rendering, thumbnails & size helpers
+        └── translations.js      # Multilingual UI strings
+```
 
-Les outils acceptent le traitement par lots lorsque cette option est indiquée dans l’interface.
+## Getting Started
 
-## Technologies
+### Prerequisites
 
-- React 19 et Vite 5
-- `pdf-lib` et `pdfjs-dist` pour lire, rendre et modifier les PDF
-- Tesseract.js pour la reconnaissance de texte
-- JSZip et FileSaver pour les archives et téléchargements
-- `docx`, Mammoth et SheetJS (`xlsx`) pour les conversions de documents
-- Lucide React pour les icônes
+- Node.js 18+ and npm
 
-## Prérequis
-
-- Node.js et npm compatibles avec les versions déclarées dans le projet.
-- Un accès au registre npm lors de la première installation des dépendances.
-
-## Installation et développement
-
-Depuis la racine du projet :
+### Installation & Development
 
 ```bash
+git clone https://github.com/one-DHia/student_pdf.git
+cd student_pdf
 npm ci
 npm run dev
 ```
 
-Vite affiche l’adresse locale du serveur de développement dans le terminal.
+### Available Scripts
 
-## Commandes disponibles
-
-| Commande | Description |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Lance le serveur de développement Vite. |
-| `npm run build` | Compile l’application dans le dossier `dist/`. |
-| `npm run preview` | Sert localement le dernier build de `dist/`. |
-| `npm run lint` | Lance Oxlint. Oxlint n’est pas déclaré dans les dépendances du projet et doit être installé séparément pour que cette commande fonctionne. |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run `oxlint` (requires `oxlint` installed globally or via `npx`) |
 
-Aucun script de tests automatisés n’est actuellement défini dans `package.json`.
+## Privacy & Known Limitations
 
-Pour générer puis prévisualiser un build :
+- **Client-side Processing**: All user documents are processed locally in the browser; no files are uploaded to an application server. External CDNs may be used on first load for fonts, the PDF.js worker, and Tesseract OCR language packs.
+- **Compression & Unlocking**: Compression and unlocking rasterize pages as images, so text selection and hyperlinks are not preserved in those modes.
+- **Office Conversions**: Document conversions reconstruct simplified text/table layouts and may not preserve complex formatting or embedded styles verbatim.
 
-```bash
-npm run build
-npm run preview
-```
+## Deployment
 
-## Organisation du code
-
-```text
-src/
-├── App.jsx                    # Composition de l’application et état global
-├── main.jsx                   # Point d’entrée React
-├── index.css                  # Styles globaux et thèmes
-├── App.css                    # Styles de l’application
-├── components/
-│   ├── ToolGrid.jsx            # Catalogue, catégories et filtres des outils
-│   ├── ToolModal.jsx           # Sélection de fichiers et exécution des outils
-│   ├── FileDropzone.jsx        # Dépôt et sélection des fichiers
-│   ├── PageGridEditor.jsx      # Réorganisation et édition des pages
-│   ├── ResultPreviewer.jsx     # Aperçu et téléchargement des résultats
-│   ├── CameraScanner.jsx       # Capture des pages avec la caméra
-│   ├── SignaturePad.jsx        # Saisie de signature
-│   └── ...                     # Navigation, en-tête, PWA et soutien
-└── utils/
-    ├── convertToPdf.js         # Conversions vers PDF
-    ├── convertFromPdf.js       # Exports depuis PDF
-    ├── pdfOperations.js        # Fusion, pages, sécurité, OCR, etc.
-    ├── pdfHelper.js            # Chargement, rendu, miniatures et tailles
-    └── translations.js         # Libellés français et anglais
-
-public/
-├── sw.js                       # Service worker et cache réseau
-├── manifest.json               # Configuration PWA
-└── ...                         # Icônes, favicon et fichiers statiques
-```
-
-## Confidentialité et fonctionnement
-
-Les fichiers sélectionnés sont traités par le code JavaScript dans le navigateur et ne sont pas envoyés à un serveur StudentPDF. La caméra n’est activée qu’avec l’autorisation du navigateur. Aucun compte ni base de données n’est utilisé par cette application.
-
-Certains composants chargent des ressources externes, notamment le worker PDF.js depuis cdnjs, les polices Google Fonts et les ressources nécessaires à l’OCR. Une connexion Internet peut donc être nécessaire au premier chargement ou au premier usage de certaines fonctions. Le service worker met en cache une partie des ressources du site ; cela ne garantit pas que toutes les fonctions soient disponibles hors ligne dans tous les navigateurs.
-
-## Limites connues
-
-- **PDF vers PowerPoint :** chaque page est placée comme image sur une diapositive. Le rendu visuel est conservé, mais le texte et les éléments ne sont pas éditables individuellement.
-- **Compression :** les pages sont rasterisées en JPEG. Le texte ne reste pas sélectionnable, les liens ne sont pas conservés, et la taille cible est indicative ; le résultat peut dépasser la limite demandée.
-- **Conversions Word, Excel et PowerPoint :** elles reconstruisent le document à partir du texte et d’une structure simplifiée. La mise en page, les images, les polices et les tableaux complexes peuvent différer de l’original.
-- **PDF vers Excel :** l’extraction s’appuie sur la position du texte et ne garantit pas la reconstruction parfaite de tableaux complexes.
-- **Déverrouillage :** le document déverrouillé est reconstruit à partir des pages rendues ; son contenu peut ne plus être sélectionnable comme du texte.
-- **Réparation :** les fichiers gravement endommagés ou chiffrés ne peuvent pas toujours être récupérés.
-- **OCR :** la précision dépend de la qualité du scan, de l’orientation et de la langue choisie.
-
-## Déploiement
-
-Le projet est configuré pour Vercel avec Vite. Le build de production utilise :
-
-```bash
-npm run build
-```
-
-Le dossier de sortie est `dist/`. Les fichiers de liaison locaux de Vercel (`.vercel/`) et les dépendances (`node_modules/`) ne doivent pas être publiés dans le dépôt.
+Configured for static deployment (e.g., Vercel or Netlify) using `npm run build` with `dist/` as the output directory.
